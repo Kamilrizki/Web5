@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Show & Hide Password</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+    }
+    .password-container {
+      position: relative;
+      width: 250px;
+    }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 10px 35px 10px 10px;
+      font-size: 16px;
+    }
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 16px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Input Password dengan Show / Hide</h2>
+
+  <div class="password-container">
+    <input type="password" id="password" placeholder="Masukkan password">
+    <span class="toggle-password">👁</span>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      $(".toggle-password").click(function() {
+        const input = $("#password");
+        const type = input.attr("type") === "password" ? "text" : "password";
+        input.attr("type", type);
+        
+        // Ubah ikon
+        $(this).text(type === "password" ? "👁" : "🙈");
+      });
+    });
+  </script>
+
+</body>
+</html>
